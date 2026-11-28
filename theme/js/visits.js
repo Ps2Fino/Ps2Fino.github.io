@@ -13,7 +13,7 @@ make the paths it did not ask for fresh. When a refresh fails, a number stays on
 while its own age is inside KEEP_MS, 24 hours, and a row outside the window is hidden.
 
 The requests a page needs run MAX_INFLIGHT at a time: the page, the site total, and the
-PDF names the box sums are 32 paths, and a browser that is asked for all of them at once
+PDF names the box sums are 33 paths, and a browser that is asked for all of them at once
 refuses most of the requests, which takes the whole box away.
 
 Every counter request carries a window: start in the year 2000, end at tomorrow's UTC date.
@@ -47,10 +47,10 @@ page after this script runs counts under the same handler as a link already on t
   // ready, so an unbounded chain would leave a timer running for the whole visit. 1 second
   // gave up on a reader whose async script lands late, so the window is 5 seconds: most
   // late scripts are counted, and a blocked script costs 5 seconds of a dead poll.
-  // The in-flight bound is live evidence: a page with the 30 PDF names asks for 32 counter
+  // The in-flight bound is live evidence: a page with the 31 PDF names asks for 33 counter
   // requests, Chromium refused most of them with net::ERR_INSUFFICIENT_RESOURCES when they
   // all started at once, and one rejection hid the box on every visit. 6 in flight is under
-  // the browser's budget, and 32 paths in 6 chains costs the reader about a second.
+  // the browser's budget, and 33 paths in 6 chains costs the reader about a second.
 
   function page_path(pathname) {
     // GoatCounter's own normalization, so the number shown is the number counted.
@@ -121,7 +121,7 @@ page after this script runs counts under the same handler as a link already on t
 
   function fetch_counts(code, paths, fetch_impl, now) {
     // One counter request per path, MAX_INFLIGHT of them in flight: the paths are pulled off
-    // the list by 6 chains, so a page asking for 32 paths never has more than 6 requests
+    // the list by 6 chains, so a page asking for 33 paths never has more than 6 requests
     // pending, and every path is asked once. Every URL is built from the same `now`, so one
     // load asks the counter for one day's window on every path. A 404 for a path never seen
     // is "0", not a failure.
